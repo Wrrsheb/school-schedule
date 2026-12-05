@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Школьное расписание | Начальные классы (1–4)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           1. БАЗОВЫЕ ПЕРЕМЕННЫЕ И СБРОС СТИЛЕЙ (ДЕЛОВОЙ КОНТРАСТНЫЙ СТИЛЬ)
+           ========================================================================== */
+        :root {
+            --primary-color: #1e3a8a;       /* Глубокий синий (основной акцент) */
+            --primary-hover: #172554;       /* Темно-синий при наведении */
+            --secondary-color: #3b82f6;     /* Спокойный синий для выделений */
+            --bg-body: #f1f5f9;             /* Светлый серо-голубой фон страницы */
+            --bg-surface: #ffffff;          /* Белый фон карточек и таблиц */
+            --bg-subtle: #f8fafc;           /* Вспомогательный светлый фон */
+            --text-main: #0f172a;           /* Высококонтрастный темный текст */
+            --text-muted: #475569;          /* Второстепенный серый текст */
+            --border-color: #cbd5e1;        /* Четкие границы таблиц и полей */
+            --border-light: #e2e8f0;
+            
+            --success-bg: #dcfce7;
+            --success-text: #166534;
+            --warning-bg: #fef3c7;
+            --warning-text: #92400e;
+            --error-color: #dc2626;
+            --error-bg: #fee2e2;
+            
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ==========================================================================
+           2. ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ (HEADER) — FLEXBOX
+           ========================================================================== */
+        .app-header {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 0 24px;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 68px;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 8px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .brand-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .brand-subtitle {
+            font-size: 0.78rem;
+            color: #cbd5e1;
+            display: block;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 6px;
+            background: rgba(15, 23, 42, 0.25);
+            padding: 4px;
+            border-radius: var(--radius-sm);
+        }
+
+        .nav-tab {
+            background: transparent;
+            color: #e2e8f0;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .nav-tab:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-tab.active {
+            background: #ffffff;
+            color: var(--primary-color);
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* ==========================================================================
+           3. КНОПКИ И ЭЛЕМЕНТЫ УПРАВЛЕНИЯ
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-accent {
+            background-color: #2563eb;
+            color: #ffffff;
+            border-color: #3b82f6;
+        }
+
+        .btn-accent:hover:not(:disabled) {
+            background-color: #1d4ed8;
+        }
+
+        .btn-outline-light {
+            background-color: transparent;
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-outline-light:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-color: #ffffff;
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-surface);
+            color: var(--text-main);
+            border-color: var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-subtle);
+            border-color: var(--text-muted);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ==========================================================================
+           4. ОСНОВНОЙ КОНТЕЙНЕР И ВКЛАДКИ
+           ========================================================================== */
+        .main-content {
+            max-width: 1440px;
+            width: 100%;
+            margin: 24px auto;
+            padding: 0 24px;
+            flex: 1;
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* ==========================================================================
+           5. ПАНЕЛЬ ФИЛЬТРОВ И ИНДИКАТОРЫ САНПИН
+           ========================================================================== */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .filters-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .filter-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-item label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .form-control {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-family: inherit;
+            color: var(--text-main);
+            background-color: #ffffff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        .sanpin-badges {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background-color: var(--success-bg);
+            color: var(--success-text);
+            border: 1px solid #bbf7d0;
+        }
+
+        .badge-warning {
+            background-color: var(--warning-bg);
+            color: var(--warning-text);
+            border: 1px solid #fde68a;
+        }
+
+        /* ==========================================================================
+           6. ТАБЛИЦА РАСПИСАНИЯ (МАТРИЦА) С ФИКСИРОВАННЫМ СТОЛБЦОМ
+           ========================================================================== */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--bg-surface);
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            min-width: 900px;
+            font-size: 0.88rem;
+        }
+
+        .schedule-table th,
+        .schedule-table td {
+            border-right: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+            padding: 10px;
+            vertical-align: top;
+        }
+
+        .schedule-table thead th {
+            background-color: #f8fafc;
+            color: var(--primary-color);
+            font-weight: 700;
+            text-align: center;
+            border-bottom: 2px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        /* Фиксация первого столбца (Время и номер урока) для планшетов */
+        .schedule-table th.sticky-col,
+        .schedule-table td.sticky-col {
+            position: sticky;
+            left: 0;
+            background-color: #f8fafc;
+            z-index: 15;
+            border-right: 2px solid var(--border-color);
+            width: 135px;
+            min-width: 135px;
+        }
+
+        .schedule-table thead th.sticky-col {
+            z-index: 20;
+        }
+
+        .day-divider-row td {
+            background-color: #e2e8f0;
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding: 8px 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .lesson-num {
+            font-weight: 700;
+            color: var(--text-main);
+            display: block;
+        }
+
+        .lesson-time {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        /* Карточка урока внутри ячейки */
+        .lesson-cell {
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+            min-width: 160px;
+        }
+
+        .lesson-cell:hover {
+            background-color: #eff6ff;
+        }
+
+        .lesson-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 6px;
+            padding: 8px 10px;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+
+        .lesson-cell:hover .lesson-card {
+            border-color: var(--secondary-color);
+            box-shadow: 0 3px 8px rgba(37, 99, 235, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .lesson-card.special-room {
+            border-left-color: #0d9488; /* Бирюзовый акцент для спортзала/актового зала */
+        }
+
+        .lesson-subject {
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 0.88rem;
+            margin-bottom: 4px;
+            line-height: 1.25;
+        }
+
+        .lesson-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            gap: 6px;
+        }
+
+        .lesson-room {
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: var(--primary-color);
+            white-space: nowrap;
+        }
+
+        .empty-slot {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            text-align: center;
+            padding: 14px 6px;
+            border: 1px dashed #cbd5e1;
+            border-radius: 6px;
+        }
+
+        .sanpin-blocked {
+            background: #f8fafc;
+            color: #64748b;
+            font-size: 0.75rem;
+            text-align: center;
+            padding: 10px 6px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* ==========================================================================
+           7. СПРАВОЧНИКИ И ФОРМА ВВОДА С ВАЛИДАЦИЕЙ (CSS GRID)
+           ========================================================================== */
+        .directories-grid {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .subtabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .subtab-btn {
+            padding: 7px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .subtab-btn.active {
+            background: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .form-group .form-control {
+            width: 100%;
+        }
+
+        /* Стили ошибок валидации */
+        .form-control.is-invalid {
+            border-color: var(--error-color);
+            background-color: #fff5f5;
+        }
+
+        .form-control.is-invalid:focus {
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.visible {
+            display: block;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border-light);
+            text-align: left;
+        }
+
+        .data-table th {
+            background: var(--bg-subtle);
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .btn-delete-sm {
+            background: transparent;
+            border: 1px solid #fecaca;
+            color: var(--error-color);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
+
+        .btn-delete-sm:hover {
+            background: var(--error-bg);
+        }
+
+        /* ==========================================================================
+           8. НАСТРОЙКИ САНПИН
+           ========================================================================== */
+        .sanpin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .info-list {
+            list-style: none;
+            margin-top: 12px;
+        }
+
+        .info-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* ==========================================================================
+           9. МОДАЛЬНОЕ ОКНО, ПРЕЛОАДЕР И TOAST-УВЕДОМЛЕНИЯ
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 16px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            border-radius: var(--radius-md);
+            width: 100%;
+            max-width: 460px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: var(--primary-color);
+            color: #ffffff;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 1.4rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            padding: 14px 20px;
+            background: var(--bg-subtle);
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* Прелоадер при асинхронных запросах */
+        .loader-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.78);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            gap: 12px;
+        }
+
+        .loader-overlay.active {
+            display: flex;
+        }
+
+        .spinner {
+            width: 42px;
+            height: 42px;
+            border: 4px solid #cbd5e1;
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Системные Toast-уведомления */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 3000;
+        }
+
+        .toast {
+            background: var(--text-main);
+            color: #ffffff;
+            padding: 12px 18px;
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            font-weight: 500;
+            box-shadow: var(--shadow-md);
+            border-left: 4px solid var(--secondary-color);
+            max-width: 360px;
+            animation: slideIn 0.25s ease;
+        }
+
+        .toast.success { border-left-color: #22c55e; }
+        .toast.warning { border-left-color: #f59e0b; }
+        .toast.error   { border-left-color: #ef4444; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .print-only-header {
+            display: none;
+        }
+
+        /* ==========================================================================
+           10. АДАПТИВНЫЙ ДИЗАЙН (МЕДИА-ЗАПРОСЫ ДЛЯ ПЛАНШЕТОВ И МОБИЛЬНЫХ)
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .directories-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-container {
+                justify-content: space-between;
+            }
+            .main-nav {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .app-header {
+                padding: 0 12px;
+            }
+            .main-content {
+                padding: 0 12px;
+                margin: 16px auto;
+            }
+            .header-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .header-actions .btn {
+                flex: 1;
+                font-size: 0.82rem;
+                padding: 8px 10px;
+            }
+            .nav-tab {
+                flex: 1;
+                text-align: center;
+                padding: 8px 8px;
+                font-size: 0.82rem;
+            }
+            .schedule-table th.sticky-col,
+            .schedule-table td.sticky-col {
+                width: 105px;
+                min-width: 105px;
+                font-size: 0.78rem;
+            }
+        }
+
+        /* ==========================================================================
+           11. СТИЛИ ДЛЯ ПЕЧАТИ (@MEDIA PRINT)
+           ========================================================================== */
+        @media print {
+            body {
+                background: #ffffff;
+                color: #000000;
+            }
+            .app-header,
+            .toolbar,
+            .modal-overlay,
+            .toast-container,
+            .loader-overlay,
+            #tab-directories,
+            #tab-sanpin {
+                display: none !important;
+            }
+            .main-content {
+                margin: 0;
+                padding: 0;
+                max-width: 100%;
+            }
+            #tab-schedule {
+                display: block !important;
+            }
+            .card {
+                border: none;
+                box-shadow: none;
+                padding: 0;
+            }
+            .print-only-header {
+                display: block;
+                text-align: center;
+                margin-bottom: 16px;
+            }
+            .print-only-header h2 {
+                font-size: 16pt;
+                margin-bottom: 4px;
+            }
+            .table-wrapper {
+                overflow: visible;
+                border: none;
+            }
+            .schedule-table {
+                min-width: 100%;
+                border-collapse: collapse;
+                font-size: 9pt;
+            }
+            .schedule-table th,
+            .schedule-table td {
+                border: 1px solid #000000 !important;
+                position: static !important;
+                padding: 4px 6px;
+            }
+            .lesson-card {
+                border: none;
+                padding: 2px 0;
+            }
+            .day-divider-row td {
+                background-color: #e2e8f0 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================================
+         ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ (HEADER)
+         ====================================================================== -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand">
+                <div class="brand-icon">ШР</div>
+                <div>
+                    <span class="brand-title">Школьное расписание</span>
+                    <span class="brand-subtitle">МБОУ СОШ | Начальные классы (1–4)</span>
+                </div>
+            </div>
+
+            <nav class="main-nav" aria-label="Основная навигация">
+                <button class="nav-tab active" data-tab="tab-schedule">Расписание</button>
+                <button class="nav-tab" data-tab="tab-directories">Справочники и ввод данных</button>
+                <button class="nav-tab" data-tab="tab-sanpin">Настройки СанПиН</button>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn btn-accent" id="btn-generate">
+                    Сгенерировать расписание
+                </button>
+                <button class="btn btn-outline-light" id="btn-print" onclick="window.print()">
+                    Печать расписания
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         ОСНОВНОЙ КОНТЕНТ ПРИЛОЖЕНИЯ
+         ====================================================================== -->
+    <main class="main-content">
+
+        <!-- ВКЛАДКА 1: РАСПИСАНИЕ УРОКОВ -->
+        <section id="tab-schedule" class="tab-panel active">
+            <div class="print-only-header">
+                <h2>Утвержденное расписание уроков начальных классов (1–4)</h2>
+                <p>МБОУ СОШ | Соответствует нормам СП 2.4.3648-20 и СанПиН 1.2.3685-21</p>
+            </div>
+
+            <div class="card">
+                <div class="toolbar">
+                    <div class="filters-group">
+                        <div class="filter-item">
+                            <label for="filter-day">День недели:</label>
+                            <select id="filter-day" class="form-control">
+                                <option value="all">Все дни (Пн–Пт)</option>
+                                <option value="Пн">Понедельник</option>
+                                <option value="Вт">Вторник</option>
+                                <option value="Ср">Среда</option>
+                                <option value="Чт">Четверг</option>
+                                <option value="Пт">Пятница</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-item">
+                            <label for="filter-class">Класс:</label>
+                            <select id="filter-class" class="form-control">
+                                <option value="all">Все классы</option>
+                                <!-- Опции заполняются динамически из JS -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="sanpin-badges">
+                        <span class="badge badge-success" id="badge-sanpin-status">✓ СанПиН: норма</span>
+                        <span class="badge badge-warning">Ступенчатый режим для 1 кл. (макс. 4 ур.)</span>
+                    </div>
+                </div>
+
+                <!-- Контейнер таблицы расписания с адаптивной прокруткой -->
+                <div class="table-wrapper">
+                    <table class="schedule-table" id="schedule-table">
+                        <thead id="schedule-thead">
+                            <!-- Заголовки классов формируются динамически -->
+                        </thead>
+                        <tbody id="schedule-tbody">
+                            <!-- Строки расписания формируются динамически -->
+                        </tbody>
+                    </table>
+                </div>
+                <p style="margin-top: 10px; font-size: 0.8rem; color: var(--text-muted);">
+                    * Нажмите на любую ячейку расписания для ручного редактирования или замены урока.
+                </p>
+            </div>
+        </section>
+
+        <!-- ВКЛАДКА 2: СПРАВОЧНИКИ И ВВОД ДАННЫХ С ВАЛИДАЦИЕЙ -->
+        <section id="tab-directories" class="tab-panel">
+            <div class="card">
+                <div class="subtabs" id="dir-subtabs">
+                    <button class="subtab-btn active" data-dir="classes">Классы (нагрузка)</button>
+                    <button class="subtab-btn" data-dir="teachers">Учителя</button>
+                    <button class="subtab-btn" data-dir="subjects">Предметы</button>
+                    <button class="subtab-btn" data-dir="rooms">Кабинеты</button>
+                </div>
+
+                <div class="directories-grid">
+                    <!-- Левая колонка: Форма добавления с клиентской JS-валидацией -->
+                    <div class="card" style="margin-bottom: 0; background: var(--bg-subtle);">
+                        <h3 id="form-title" style="margin-bottom: 16px; font-size: 1.05rem; color: var(--primary-color);">
+                            Добавить класс
+                        </h3>
+                        <form id="directory-form" novalidate>
+                            <div id="dynamic-form-fields">
+                                <!-- Поля формы генерируются в зависимости от выбранного справочника -->
+                            </div>
+                            <button type="submit" id="btn-submit-dir" class="btn btn-primary" style="width: 100%; margin-top: 8px;">
+                                Сохранить запись
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Правая колонка: Таблица текущих записей -->
+                    <div style="overflow-x: auto;">
+                        <table class="data-table" id="directory-table">
+                            <thead id="dir-thead"></thead>
+                            <tbody id="dir-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ВКЛАДКА 3: НАСТРОЙКИ САНПИН -->
+        <section id="tab-sanpin" class="tab-panel">
+            <div class="sanpin-grid">
+                <div class="card">
+                    <h3 style="color: var(--primary-color); margin-bottom: 8px;">Нормы учебной нагрузки</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">
+                        Установлены в соответствии с СП 2.4.3648-20 и СанПиН 1.2.3685-21.
+                    </p>
+                    <ul class="info-list">
+                        <li><span>1 классы (ступенчатый режим)</span><strong>не более 4 уроков/день</strong></li>
+                        <li><span>2–4 классы (5-дневная неделя)</span><strong>не более 5 уроков/день</strong></li>
+                        <li><span>Пик недельной нагрузки</span><strong>Вторник, Среда</strong></li>
+                        <li><span>Оптимальные уроки для сложных предметов</span><strong>2-й и 3-й уроки</strong></li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3 style="color: var(--primary-color); margin-bottom: 8px;">Расписание звонков</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">
+                        Продолжительность урока: 40 минут (для 1 кл. в I полугодии — 35 мин).
+                    </p>
+                    <ul class="info-list">
+                        <li><span>1 урок</span><strong>08:30 – 09:10</strong></li>
+                        <li><span>2 урок</span><strong>09:25 – 10:05</strong></li>
+                        <li><span>3 урок (динамическая пауза)</span><strong>10:25 – 11:05</strong></li>
+                        <li><span>4 урок</span><strong>11:25 – 12:05</strong></li>
+                        <li><span>5 урок</span><strong>12:20 – 13:00</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================================================================
+         МОДАЛЬНОЕ ОКНО РЕДАКТИРОВАНИЯ УРОКА
+         ====================================================================== -->
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modal-title" style="font-size: 1rem;">Редактирование урока</h3>
+                <button class="modal-close" id="modal-close-btn" aria-label="Закрыть">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-lesson-form">
+                    <input type="hidden" id="edit-day">
+                    <input type="hidden" id="edit-period">
+                    <input type="hidden" id="edit-class">
+
+                    <div class="form-group">
+                        <label for="edit-subject">Предмет</label>
+                        <select id="edit-subject" class="form-control"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-teacher">Учитель</label>
+                        <select id="edit-teacher" class="form-control"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-room">Кабинет</label>
+                        <select id="edit-room" class="form-control"></select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="btn-clear-slot">Очистить ячейку</button>
+                <button type="button" class="btn btn-primary" id="btn-save-slot">Применить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПРЕЛОАДЕР И КОНТЕЙНЕР TOAST-УВЕДОМЛЕНИЙ -->
+    <div class="loader-overlay" id="loader">
+        <div class="spinner"></div>
+        <span style="font-weight: 600; color: var(--primary-color);">Выполняется запрос к серверу...</span>
+    </div>
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- ======================================================================
+         JAVASCRIPT (ES6+): ДАННЫЕ, ВАЛИДАЦИЯ, FETCH API И РЕНДЕРИНГ
+         ====================================================================== -->
+    <script>
+        'use strict';
+
+        /* --------------------------------------------------------------------
+           1. КОНФИГУРАЦИЯ И НАЧАЛЬНЫЕ МОК-ДАННЫЕ (FALLBACK ДЛЯ АВТОНОМНОЙ РАБОТЫ)
+           -------------------------------------------------------------------- */
+        const API_BASE_URL = '/api'; // Базовый URL Python REST API
+
+        const DAYS = [
+            { code: 'Пн', name: 'Понедельник' },
+            { code: 'Вт', name: 'Вторник' },
+            { code: 'Ср', name: 'Среда' },
+            { code: 'Чт', name: 'Четверг' },
+            { code: 'Пт', name: 'Пятница' }
+        ];
+
+        const BELLS = [
+            { num: 1, time: '08:30 – 09:10' },
+            { num: 2, time: '09:25 – 10:05' },
+            { num: 3, time: '10:25 – 11:05' },
+            { num: 4, time: '11:25 – 12:05' },
+            { num: 5, time: '12:20 – 13:00' }
+        ];
+
+        // Состояние приложения (справочники и расписание)
+        const state = {
+            currentDir: 'classes',
+            classes: [
+                { id: 1, name: '1А', grade: 1, maxLessons: 4, mainRoom: 'каб. 101', mainTeacher: 'Иванова Е.П.' },
+                { id: 2, name: '1Б', grade: 1, maxLessons: 4, mainRoom: 'каб. 102', mainTeacher: 'Петрова М.С.' },
+                { id: 3, name: '2А', grade: 2, maxLessons: 5, mainRoom: 'каб. 104', mainTeacher: 'Сидорова О.В.' },
+                { id: 4, name: '3А', grade: 3, maxLessons: 5, mainRoom: 'каб. 201', mainTeacher: 'Кузнецова Т.А.' },
+                { id: 5, name: '4А', grade: 4, maxLessons: 5, mainRoom: 'каб. 203', mainTeacher: 'Смирнова Н.И.' }
+            ],
+            teachers: [
+                { id: 1, name: 'Иванова Е.П.', role: 'Учитель нач. классов', maxHours: 20 },
+                { id: 2, name: 'Петрова М.С.', role: 'Учитель нач. классов', maxHours: 20 },
+                { id: 3, name: 'Сидорова О.В.', role: 'Учитель нач. классов', maxHours: 22 },
+                { id: 4, name: 'Кузнецова Т.А.', role: 'Учитель нач. классов', maxHours: 22 },
+                { id: 5, name: 'Смирнова Н.И.', role: 'Учитель нач. классов', maxHours: 22 },
+                { id: 6, name: 'Волков А.Д.', role: 'Физкультура', maxHours: 24 },
+                { id: 7, name: 'Морозова К.В.', role: 'Английский язык', maxHours: 18 },
+                { id: 8, name: 'Белова Л.Г.', role: 'Музыка', maxHours: 16 }
+            ],
+            subjects: [
+                { id: 1, name: 'Русский язык', difficulty: 7, specialRoom: '' },
+                { id: 2, name: 'Математика', difficulty: 8, specialRoom: '' },
+                { id: 3, name: 'Литературное чтение', difficulty: 5, specialRoom: '' },
+                { id: 4, name: 'Окружающий мир', difficulty: 6, specialRoom: '' },
+                { id: 5, name: 'Английский язык', difficulty: 7, specialRoom: 'каб. 210 (Иняз)' },
+                { id: 6, name: 'Физкультура', difficulty: 3, specialRoom: 'Спортзал' },
+                { id: 7, name: 'Музыка', difficulty: 2, specialRoom: 'Актовый зал' },
+                { id: 8, name: 'ИЗО', difficulty: 2, specialRoom: '' },
+                { id: 9, name: 'Технология', difficulty: 3, specialRoom: '' }
+            ],
+            rooms: [
+                { id: 1, name: 'каб. 101', type: 'Учебный (1А)' },
+                { id: 2, name: 'каб. 102', type: 'Учебный (1Б)' },
+                { id: 3, name: 'каб. 104', type: 'Учебный (2А)' },
+                { id: 4, name: 'каб. 201', type: 'Учебный (3А)' },
+                { id: 5, name: 'каб. 203', type: 'Учебный (4А)' },
+                { id: 6, name: 'каб. 210 (Иняз)', type: 'Специализированный' },
+                { id: 7, name: 'Спортзал', type: 'Спортивный' },
+                { id: 8, name: 'Актовый зал', type: 'Специализированный' }
+            ],
+            // Структура расписания: schedule[dayCode][periodNum][className] = { subject, teacher, room }
+            schedule: {}
+        };
+
+        /* --------------------------------------------------------------------
+           2. ИНТЕГРАЦИЯ С БЭКЕНДОМ (FETCH API + ASYNC/AWAIT + FALLBACK)
+           -------------------------------------------------------------------- */
+
+        /**
+         * Получение текущего расписания с Python-сервера (GET /api/schedule)
+         */
+        async function fetchScheduleFromAPI() {
+            toggleLoader(true);
+            try {
+                const response = await fetch(`${API_BASE_URL}/schedule`, {
+                    method: 'GET',
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (!response.ok) throw new Error(`HTTP ошибка: ${response.status}`);
+                const data = await response.json();
+                state.schedule = data.schedule;
+                showToast('Расписание успешно загружено с сервера', 'success');
+            } catch (error) {
+                // Плавный переход на локальный генератор при отсутствии запущенного бэкенда
+                console.warn('Сервер недоступен, используется автономный режим:', error.message);
+                state.schedule = generateLocalSchedule();
+            } finally {
+                toggleLoader(false);
+                renderClassFilter();
+                renderScheduleTable();
+            }
+        }
+
+        /**
+         * Запрос на автоматическую генерацию расписания (POST /api/schedule/generate)
+         */
+        async function generateScheduleAPI() {
+            toggleLoader(true);
+            try {
+                const payload = {
+                    classes: state.classes,
+                    teachers: state.teachers,
+                    subjects: state.subjects,
+                    rooms: state.rooms
+                };
+                const response = await fetch(`${API_BASE_URL}/schedule/generate`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) throw new Error(`HTTP ошибка: ${response.status}`);
+                const data = await response.json();
+                state.schedule = data.schedule;
+                showToast('Новое расписание сгенерировано сервером', 'success');
+            } catch (error) {
+                // Имитация задержки расчета и запуск локального алгоритма с учетом СанПиН
+                await new Promise(resolve => setTimeout(resolve, 450));
+                state.schedule = generateLocalSchedule();
+                showToast('Расписание сформировано с учетом норм СанПиН (локальный режим)', 'success');
+            } finally {
+                toggleLoader(false);
+                renderScheduleTable();
+            }
+        }
+
+        /**
+         * Сохранение новой записи справочника на сервер (POST /api/directories/:type)
+         */
+        async function saveDirectoryItemAPI(dirType, itemData) {
+            toggleLoader(true);
+            try {
+                const response = await fetch(`${API_BASE_URL}/directories/${dirType}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(itemData)
+                });
+                if (!response.ok) throw new Error(`HTTP ошибка: ${response.status}`);
+                const savedItem = await response.json();
+                state[dirType].push(savedItem);
+                showToast('Запись успешно сохранена в базе данных', 'success');
+            } catch (error) {
+                await new Promise(resolve => setTimeout(resolve, 250));
+                itemData.id = Date.now();
+                state[dirType].push(itemData);
+                showToast('Запись добавлена в справочник (локальный режим)', 'success');
+            } finally {
+                toggleLoader(false);
+                renderDirectoryTable();
+                renderClassFilter();
+                if (dirType === 'classes') {
+                    state.schedule = generateLocalSchedule();
+                    renderScheduleTable();
+                }
+            }
+        }
+
+        /* --------------------------------------------------------------------
+           3. ЛОКАЛЬНЫЙ АЛГОРИТМ ГЕНЕРАЦИИ РАСПИСАНИЯ (С УЧЕТОМ САНПИН)
+           -------------------------------------------------------------------- */
+        function generateLocalSchedule() {
+            const newSchedule = {};
+            const coreSubjects = ['Русский язык', 'Математика', 'Литературное чтение', 'Окружающий мир'];
+            const lightSubjects = ['Физкультура', 'Музыка', 'ИЗО', 'Технология'];
+
+            DAYS.forEach((day, dayIdx) => {
+                newSchedule[day.code] = {};
+                BELLS.forEach(bell => {
+                    newSchedule[day.code][bell.num] = {};
+                    const usedSpecialRooms = new Set();
+
+                    state.classes.forEach((cls, clsIdx) => {
+                        // Соблюдение ступенчатого режима: 1 классы не более 4 уроков
+                        if (bell.num > cls.maxLessons) {
+                            newSchedule[day.code][bell.num][cls.name] = null;
+                            return;
+                        }
+
+                        let subjectName = '';
+                        // 2-й и 3-й уроки — пик работоспособности (ставим сложные предметы)
+                        if (bell.num === 2 || bell.num === 3) {
+                            subjectName = coreSubjects[(dayIdx + clsIdx + bell.num) % coreSubjects.length];
+                        } else if (bell.num === 4 || bell.num === 5) {
+                            // Последние уроки — разгрузочные или иностранный язык для 2-4 кл.
+                            const pool = cls.grade >= 2 ? [...lightSubjects, 'Английский язык'] : lightSubjects;
+                            subjectName = pool[(dayIdx + clsIdx + bell.num) % pool.length];
+                        } else {
+                            subjectName = coreSubjects[(dayIdx + clsIdx) % coreSubjects.length];
+                        }
+
+                        const subjObj = state.subjects.find(s => s.name === subjectName) || state.subjects[0];
+                        let room = subjObj.specialRoom || cls.mainRoom;
+                        let teacher = cls.mainTeacher;
+
+                        // Проверка на конфликт спец. кабинетов (Спортзал, Актовый зал)
+                        if (subjObj.specialRoom) {
+                            if (usedSpecialRooms.has(subjObj.specialRoom)) {
+                                // Заменяем на ИЗО в основном кабинете, чтобы избежать накладки
+                                subjectName = 'ИЗО';
+                                room = cls.mainRoom;
+                            } else {
+                                usedSpecialRooms.add(subjObj.specialRoom);
+                                if (subjectName === 'Физкультура') teacher = 'Волков А.Д.';
+                                if (subjectName === 'Музыка') teacher = 'Белова Л.Г.';
+                                if (subjectName === 'Английский язык') teacher = 'Морозова К.В.';
+                            }
+                        }
+
+                        newSchedule[day.code][bell.num][cls.name] = {
+                            subject: subjectName,
+                            teacher: teacher,
+                            room: room
+                        };
+                    });
+                });
+            });
+
+            return newSchedule;
+        }
+
+        /* --------------------------------------------------------------------
+           4. РЕНДЕРИНГ ТАБЛИЦЫ РАСПИСАНИЯ
+           -------------------------------------------------------------------- */
+        function renderScheduleTable() {
+            const selectedDay = document.getElementById('filter-day').value;
+            const selectedClass = document.getElementById('filter-class').value;
+
+            const visibleClasses = selectedClass === 'all'
+                ? state.classes
+                : state.classes.filter(c => c.name === selectedClass);
+
+            const visibleDays = selectedDay === 'all'
+                ? DAYS
+                : DAYS.filter(d => d.code === selectedDay);
+
+            // Отрисовка шапки таблицы
+            const thead = document.getElementById('schedule-thead');
+            thead.innerHTML = `
+                <tr>
+                    <th class="sticky-col">Урок / Время</th>
+                    ${visibleClasses.map(c => `
+                        <th>
+                            ${c.name} класс
+                            <div style="font-size: 0.72rem; font-weight: 500; color: var(--text-muted);">
+                                ${c.mainRoom} (макс. ${c.maxLessons} ур.)
+                            </div>
+                        </th>
+                    `).join('')}
+                </tr>
+            `;
+
+            // Отрисовка тела таблицы
+            const tbody = document.getElementById('schedule-tbody');
+            let html = '';
+
+            visibleDays.forEach(day => {
+                html += `
+                    <tr class="day-divider-row">
+                        <td colspan="${visibleClasses.length + 1}">${day.name}</td>
+                    </tr>
+                `;
+
+                BELLS.forEach(bell => {
+                    html += `<tr>`;
+                    html += `
+                        <td class="sticky-col">
+                            <span class="lesson-num">${bell.num} урок</span>
+                            <span class="lesson-time">${bell.time}</span>
+                        </td>
+                    `;
+
+                    visibleClasses.forEach(cls => {
+                        const slot = state.schedule[day.code]?.[bell.num]?.[cls.name];
+
+                        if (bell.num > cls.maxLessons && !slot) {
+                            html += `
+                                <td>
+                                    <div class="sanpin-blocked">Нет урока (СанПиН)</div>
+                                </td>
+                            `;
+                        } else if (slot) {
+                            const isSpecial = slot.room === 'Спортзал' || slot.room === 'Актовый зал';
+                            html += `
+                                <td class="lesson-cell" onclick="openEditModal('${day.code}', ${bell.num}, '${cls.name}')">
+                                    <div class="lesson-card ${isSpecial ? 'special-room' : ''}">
+                                        <div class="lesson-subject">${slot.subject}</div>
+                                        <div class="lesson-meta">
+                                            <span>${slot.teacher}</span>
+                                            <span class="lesson-room">${slot.room}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                            `;
+                        } else {
+                            html += `
+                                <td class="lesson-cell" onclick="openEditModal('${day.code}', ${bell.num}, '${cls.name}')">
+                                    <div class="empty-slot">+ Добавить урок</div>
+                                </td>
+                            `;
+                        }
+                    });
+
+                    html += `</tr>`;
+                });
+            });
+
+            tbody.innerHTML = html;
+        }
+
+        /* --------------------------------------------------------------------
+           5. КЛИЕНТСКАЯ ВАЛИДАЦИЯ ФОРМ СПРАВОЧНИКОВ (С УЧЕТОМ САНПИН)
+           -------------------------------------------------------------------- */
+        function renderDirectoryForm() {
+            const container = document.getElementById('dynamic-form-fields');
+            const title = document.getElementById('form-title');
+            const submitBtn = document.getElementById('btn-submit-dir');
+            submitBtn.disabled = false;
+
+            if (state.currentDir === 'classes') {
+                title.textContent = 'Добавить учебный класс';
+                container.innerHTML = `
+                    <div class="form-group">
+                        <label for="inp-class-name">Название класса (например, 1В, 2Б) *</label>
+                        <input type="text" id="inp-class-name" class="form-control" placeholder="Например: 1В">
+                        <div class="error-message" id="err-class-name"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="inp-class-grade">Параллель (1–4 класс) *</label>
+                        <select id="inp-class-grade" class="form-control">
+                            <option value="1">1 класс (ступенчатый режим)</option>
+                            <option value="2">2 класс</option>
+                            <option value="3">3 класс</option>
+                            <option value="4">4 класс</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="inp-class-max">Макс. уроков в день (по СанПиН) *</label>
+                        <input type="number" id="inp-class-max" class="form-control" value="4">
+                        <div class="error-message" id="err-class-max"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="inp-class-room">Закрепленный кабинет *</label>
+                        <input type="text" id="inp-class-room" class="form-control" placeholder="Например: каб. 105">
+                        <div class="error-message" id="err-class-room"></div>
+                    </div>
+                `;
+            } else if (state.currentDir === 'teachers') {
+                title.textContent = 'Добавить учителя';
+                container.innerHTML = `
+                    <div class="form-group">
+                        <label for="inp-teacher-name">ФИО преподавателя *</label>
+                        <input type="text" id="inp-teacher-name" class="form-control" placeholder="Например: Соколова И.В.">
+                        <div class="error-message" id="err-teacher-name"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="inp-teacher-role">Специализация *</label>
+                        <input type="text" id="inp-teacher-role" class="form-control" placeholder="Учитель нач. классов">
+                        <div class="error-message" id="err-teacher-role"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="inp-teacher-hours">Макс. нагрузка (часов в неделю) *</label>
+                        <input type="number" id="inp-teacher-hours" class="form-control" value="20">
+                        <div class="error-message" id="err-teacher-hours"></div>
+                    </div>
+                `;
+            } else if (state.currentDir === 'subjects') {
+                title.textContent = 'Добавить предмет';
+                container.innerHTML = `
+                    <div class="form-group">
+                        <label for="inp-subj-name">Название предмета *</label>
+                        <input type="text" id="inp-subj-name" class="form-control" placeholder="Например: Информатика">
+                        <div class="error-message" id="err-subj-name"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="inp-subj-diff">Балл трудности по СанПиН (1–10) *</label>
+                        <input type="number" id="inp-subj-diff" class="form-control" value="5">
+                        <div class="error-message" id="err-subj-diff"></div>
+                    </div>
+                `;
+            } else if (state.currentDir === 'rooms') {
+                title.textContent = 'Добавить кабинет';
+                container.innerHTML = `
+                    <div class="form-group">
+                        <label for="inp-room-name">Номер или название кабинета *</label>
+                        <input type="text" id="inp-room-name" class="form-control" placeholder="Например: каб. 108">
+                        <div class="error-message" id="err-room-name"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="inp-room-type">Тип помещения *</label>
+                        <input type="text" id="inp-room-type" class="form-control" placeholder="Учебный / Специализированный">
+                        <div class="error-message" id="err-room-type"></div>
+                    </div>
+                `;
+            }
+
+            // Подключаем живую валидацию при вводе
+            container.querySelectorAll('input, select').forEach(el => {
+                el.addEventListener('input', validateDirectoryForm);
+                el.addEventListener('change', validateDirectoryForm);
+            });
+        }
+
+        /**
+         * Проверка всех полей текущей формы справочника
+         * Возвращает true, если ошибок нет; иначе подсвечивает поля и блокирует кнопку
+         */
+        function validateDirectoryForm() {
+            let isValid = true;
+            const submitBtn = document.getElementById('btn-submit-dir');
+
+            const setError = (inputId, errId, message) => {
+                const input = document.getElementById(inputId);
+                const err = document.getElementById(errId);
+                if (!input || !err) return;
+                if (message) {
+                    input.classList.add('is-invalid');
+                    err.textContent = message;
+                    err.classList.add('visible');
+                    isValid = false;
+                } else {
+                    input.classList.remove('is-invalid');
+                    err.textContent = '';
+                    err.classList.remove('visible');
+                }
+            };
+
+            if (state.currentDir === 'classes') {
+                const name = document.getElementById('inp-class-name').value.trim();
+                const grade = parseInt(document.getElementById('inp-class-grade').value, 10);
+                const maxLessons = parseInt(document.getElementById('inp-class-max').value, 10);
+                const room = document.getElementById('inp-class-room').value.trim();
+
+                // 1. Проверка имени класса и дубликатов
+                if (!name) {
+                    setError('inp-class-name', 'err-class-name', 'Обязательное поле: введите название класса');
+                } else if (state.classes.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+                    setError('inp-class-name', 'err-class-name', `Класс «${name}» уже существует в справочнике`);
+                } else {
+                    setError('inp-class-name', 'err-class-name', '');
+                }
+
+                // 2. Проверка лимитов СанПиН по дневной нагрузке
+                if (isNaN(maxLessons) || maxLessons <= 0) {
+                    setError('inp-class-max', 'err-class-max', 'Количество уроков должно быть положительным числом');
+                } else if (grade === 1 && maxLessons > 4) {
+                    setError('inp-class-max', 'err-class-max', 'Превышена максимальная дневная нагрузка для 1 класса по СанПиН (макс. 4)');
+                } else if (grade >= 2 && maxLessons > 5) {
+                    setError('inp-class-max', 'err-class-max', 'Превышена максимальная дневная нагрузка для 2–4 классов по СанПиН (макс. 5)');
+                } else {
+                    setError('inp-class-max', 'err-class-max', '');
+                }
+
+                // 3. Проверка кабинета
+                if (!room) {
+                    setError('inp-class-room', 'err-class-room', 'Укажите закрепленный учебный кабинет');
+                } else {
+                    setError('inp-class-room', 'err-class-room', '');
+                }
+            } else if (state.currentDir === 'teachers') {
+                const name = document.getElementById('inp-teacher-name').value.trim();
+                const role = document.getElementById('inp-teacher-role').value.trim();
+                const hours = parseInt(document.getElementById('inp-teacher-hours').value, 10);
+
+                if (!name) setError('inp-teacher-name', 'err-teacher-name', 'Введите ФИО преподавателя');
+                else if (state.teachers.some(t => t.name.toLowerCase() === name.toLowerCase())) {
+                    setError('inp-teacher-name', 'err-teacher-name', 'Данный преподаватель уже добавлен');
+                } else setError('inp-teacher-name', 'err-teacher-name', '');
+
+                if (!role) setError('inp-teacher-role', 'err-teacher-role', 'Укажите специализацию');
+                else setError('inp-teacher-role', 'err-teacher-role', '');
+
+                if (isNaN(hours) || hours <= 0 || hours > 36) {
+                    setError('inp-teacher-hours', 'err-teacher-hours', 'Нагрузка должна быть от 1 до 36 часов');
+                } else setError('inp-teacher-hours', 'err-teacher-hours', '');
+            } else if (state.currentDir === 'subjects') {
+                const name = document.getElementById('inp-subj-name').value.trim();
+                const diff = parseInt(document.getElementById('inp-subj-diff').value, 10);
+
+                if (!name) setError('inp-subj-name', 'err-subj-name', 'Введите название предмета');
+                else if (state.subjects.some(s => s.name.toLowerCase() === name.toLowerCase())) {
+                    setError('inp-subj-name', 'err-subj-name', 'Такой предмет уже существует');
+                } else setError('inp-subj-name', 'err-subj-name', '');
+
+                if (isNaN(diff) || diff < 1 || diff > 10) {
+                    setError('inp-subj-diff', 'err-subj-diff', 'Укажите балл трудности от 1 до 10');
+                } else setError('inp-subj-diff', 'err-subj-diff', '');
+            } else if (state.currentDir === 'rooms') {
+                const name = document.getElementById('inp-room-name').value.trim();
+                const type = document.getElementById('inp-room-type').value.trim();
+
+                if (!name) setError('inp-room-name', 'err-room-name', 'Введите номер или название кабинета');
+                else if (state.rooms.some(r => r.name.toLowerCase() === name.toLowerCase())) {
+                    setError('inp-room-name', 'err-room-name', `Кабинет «${name}» уже существует`);
+                } else setError('inp-room-name', 'err-room-name', '');
+
+                if (!type) setError('inp-room-type', 'err-room-type', 'Укажите тип помещения');
+                else setError('inp-room-type', 'err-room-type', '');
+            }
+
+            // Блокируем кнопку отправки при наличии ошибок
+            submitBtn.disabled = !isValid;
+            return isValid;
+        }
+
+        function renderDirectoryTable() {
+            const thead = document.getElementById('dir-thead');
+            const tbody = document.getElementById('dir-tbody');
+
+            if (state.currentDir === 'classes') {
+                thead.innerHTML = `<tr><th>Класс</th><th>Параллель</th><th>Макс. уроков/день</th><th>Кабинет</th><th>Действие</th></tr>`;
+                tbody.innerHTML = state.classes.map(c => `
+                    <tr>
+                        <td><strong>${c.name}</strong></td>
+                        <td>${c.grade} кл.</td>
+                        <td>${c.maxLessons} ур.</td>
+                        <td>${c.mainRoom}</td>
+                        <td><button class="btn-delete-sm" onclick="deleteDirectoryItem('classes', ${c.id})">Удалить</button></td>
+                    </tr>
+                `).join('');
+            } else if (state.currentDir === 'teachers') {
+                thead.innerHTML = `<tr><th>ФИО</th><th>Специализация</th><th>Нагрузка (ч/нед)</th><th>Действие</th></tr>`;
+                tbody.innerHTML = state.teachers.map(t => `
+                    <tr>
+                        <td><strong>${t.name}</strong></td>
+                        <td>${t.role}</td>
+                        <td>${t.maxHours} ч.</td>
+                        <td><button class="btn-delete-sm" onclick="deleteDirectoryItem('teachers', ${t.id})">Удалить</button></td>
+                    </tr>
+                `).join('');
+            } else if (state.currentDir === 'subjects') {
+                thead.innerHTML = `<tr><th>Предмет</th><th>Трудность (СанПиН)</th><th>Спец. кабинет</th><th>Действие</th></tr>`;
+                tbody.innerHTML = state.subjects.map(s => `
+                    <tr>
+                        <td><strong>${s.name}</strong></td>
+                        <td>${s.difficulty} б.</td>
+                        <td>${s.specialRoom || 'Основной'}</td>
+                        <td><button class="btn-delete-sm" onclick="deleteDirectoryItem('subjects', ${s.id})">Удалить</button></td>
+                    </tr>
+                `).join('');
+            } else if (state.currentDir === 'rooms') {
+                thead.innerHTML = `<tr><th>Кабинет</th><th>Тип помещения</th><th>Действие</th></tr>`;
+                tbody.innerHTML = state.rooms.map(r => `
+                    <tr>
+                        <td><strong>${r.name}</strong></td>
+                        <td>${r.type}</td>
+                        <td><button class="btn-delete-sm" onclick="deleteDirectoryItem('rooms', ${r.id})">Удалить</button></td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function deleteDirectoryItem(dirType, id) {
+            state[dirType] = state[dirType].filter(item => item.id !== id);
+            renderDirectoryTable();
+            if (dirType === 'classes') {
+                renderClassFilter();
+                renderScheduleTable();
+            }
+            showToast('Запись удалена из справочника', 'warning');
+        }
+
+        /* --------------------------------------------------------------------
+           6. МОДАЛЬНОЕ ОКНО РУЧНОГО РЕДАКТИРОВАНИЯ УРОКА
+           -------------------------------------------------------------------- */
+        function openEditModal(dayCode, periodNum, className) {
+            const modal = document.getElementById('edit-modal');
+            const dayName = DAYS.find(d => d.code === dayCode)?.name || dayCode;
+            document.getElementById('modal-title').textContent = `${className} класс — ${dayName}, ${periodNum} урок`;
+
+            document.getElementById('edit-day').value = dayCode;
+            document.getElementById('edit-period').value = periodNum;
+            document.getElementById('edit-class').value = className;
+
+            const subjSelect = document.getElementById('edit-subject');
+            const teacherSelect = document.getElementById('edit-teacher');
+            const roomSelect = document.getElementById('edit-room');
+
+            subjSelect.innerHTML = state.subjects.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+            teacherSelect.innerHTML = state.teachers.map(t => `<option value="${t.name}">${t.name}</option>`).join('');
+            roomSelect.innerHTML = state.rooms.map(r => `<option value="${r.name}">${r.name}</option>`).join('');
+
+            const currentSlot = state.schedule[dayCode]?.[periodNum]?.[className];
+            if (currentSlot) {
+                subjSelect.value = currentSlot.subject;
+                teacherSelect.value = currentSlot.teacher;
+                roomSelect.value = currentSlot.room;
+            }
+
+            modal.classList.add('open');
+        }
+
+        function closeEditModal() {
+            document.getElementById('edit-modal').classList.remove('open');
+        }
+
+        /* --------------------------------------------------------------------
+           7. ВСПОМОГАТЕЛЬНЫЕ UI-ФУНКЦИИ (ФИЛЬТРЫ, ПРЕЛОАДЕР, TOAST)
+           -------------------------------------------------------------------- */
+        function renderClassFilter() {
+            const select = document.getElementById('filter-class');
+            const currentVal = select.value;
+            select.innerHTML = `<option value="all">Все классы</option>` +
+                state.classes.map(c => `<option value="${c.name}">${c.name} класс</option>`).join('');
+            if (state.classes.some(c => c.name === currentVal)) {
+                select.value = currentVal;
+            }
+        }
+
+        function toggleLoader(show) {
+            document.getElementById('loader').classList.toggle('active', show);
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        /* --------------------------------------------------------------------
+           8. ИНИЦИАЛИЗАЦИЯ ОБРАБОТЧИКОВ СОБЫТИЙ
+           -------------------------------------------------------------------- */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Переключение главных вкладок
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.getElementById(tab.dataset.tab).classList.add('active');
+                });
+            });
+
+            // Переключение подвкладок справочников
+            document.querySelectorAll('.subtab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    state.currentDir = btn.dataset.dir;
+                    renderDirectoryForm();
+                    renderDirectoryTable();
+                });
+            });
+
+            // Фильтры расписания
+            document.getElementById('filter-day').addEventListener('change', renderScheduleTable);
+            document.getElementById('filter-class').addEventListener('change', renderScheduleTable);
+
+            // Кнопка генерации расписания
+            document.getElementById('btn-generate').addEventListener('click', generateScheduleAPI);
+
+            // Отправка формы справочника
+            document.getElementById('directory-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!validateDirectoryForm()) return;
+
+                let newItem = {};
+                if (state.currentDir === 'classes') {
+                    newItem = {
+                        name: document.getElementById('inp-class-name').value.trim(),
+                        grade: parseInt(document.getElementById('inp-class-grade').value, 10),
+                        maxLessons: parseInt(document.getElementById('inp-class-max').value, 10),
+                        mainRoom: document.getElementById('inp-class-room').value.trim(),
+                        mainTeacher: state.teachers[0]?.name || 'Иванова Е.П.'
+                    };
+                } else if (state.currentDir === 'teachers') {
+                    newItem = {
+                        name: document.getElementById('inp-teacher-name').value.trim(),
+                        role: document.getElementById('inp-teacher-role').value.trim(),
+                        maxHours: parseInt(document.getElementById('inp-teacher-hours').value, 10)
+                    };
+                } else if (state.currentDir === 'subjects') {
+                    newItem = {
+                        name: document.getElementById('inp-subj-name').value.trim(),
+                        difficulty: parseInt(document.getElementById('inp-subj-diff').value, 10),
+                        specialRoom: ''
+                    };
+                } else if (state.currentDir === 'rooms') {
+                    newItem = {
+                        name: document.getElementById('inp-room-name').value.trim(),
+                        type: document.getElementById('inp-room-type').value.trim()
+                    };
+                }
+
+                saveDirectoryItemAPI(state.currentDir, newItem);
+                e.target.reset();
+            });
+
+            // Модальное окно редактирования
+            document.getElementById('modal-close-btn').addEventListener('click', closeEditModal);
+            document.getElementById('edit-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'edit-modal') closeEditModal();
+            });
+
+            document.getElementById('btn-save-slot').addEventListener('click', () => {
+                const day = document.getElementById('edit-day').value;
+                const period = document.getElementById('edit-period').value;
+                const cls = document.getElementById('edit-class').value;
+
+                if (!state.schedule[day]) state.schedule[day] = {};
+                if (!state.schedule[day][period]) state.schedule[day][period] = {};
+
+                state.schedule[day][period][cls] = {
+                    subject: document.getElementById('edit-subject').value,
+                    teacher: document.getElementById('edit-teacher').value,
+                    room: document.getElementById('edit-room').value
+                };
+
+                closeEditModal();
+                renderScheduleTable();
+                showToast(`Урок для ${cls} класса обновлен`, 'success');
+            });
+
+            document.getElementById('btn-clear-slot').addEventListener('click', () => {
+                const day = document.getElementById('edit-day').value;
+                const period = document.getElementById('edit-period').value;
+                const cls = document.getElementById('edit-class').value;
+                if (state.schedule[day]?.[period]) {
+                    state.schedule[day][period][cls] = null;
+                }
+                closeEditModal();
+                renderScheduleTable();
+                showToast('Ячейка расписания очищена', 'warning');
+            });
+
+            // Первичная загрузка данных
+            renderDirectoryForm();
+            renderDirectoryTable();
+            fetchScheduleFromAPI();
+        });
+    </script>
+</body>
+</html>
