@@ -8,19 +8,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* ==========================================================================
-           1. БАЗОВЫЕ ПЕРЕМЕННЫЕ И СБРОС СТИЛЕЙ (ДЕЛОВОЙ КОНТРАСТНЫЙ СТИЛЬ)
-           ========================================================================== */
+
         :root {
-            --primary-color: #1e3a8a;       /* Глубокий синий (основной акцент) */
-            --primary-hover: #172554;       /* Темно-синий при наведении */
-            --secondary-color: #3b82f6;     /* Спокойный синий для выделений */
-            --bg-body: #f1f5f9;             /* Светлый серо-голубой фон страницы */
-            --bg-surface: #ffffff;          /* Белый фон карточек и таблиц */
-            --bg-subtle: #f8fafc;           /* Вспомогательный светлый фон */
-            --text-main: #0f172a;           /* Высококонтрастный темный текст */
-            --text-muted: #475569;          /* Второстепенный серый текст */
-            --border-color: #cbd5e1;        /* Четкие границы таблиц и полей */
+            --primary-color: #1e3a8a;       
+            --primary-hover: #172554;       
+            --secondary-color: #3b82f6;     
+            --bg-body: #f1f5f9;             
+            --bg-surface: #ffffff;          
+            --bg-subtle: #f8fafc;           
+            --text-main: #0f172a;           
+            --text-muted: #475569;        
+            --border-color: #cbd5e1;       
             --border-light: #e2e8f0;
             
             --success-bg: #dcfce7;
@@ -52,9 +50,6 @@
             flex-direction: column;
         }
 
-        /* ==========================================================================
-           2. ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ (HEADER) — FLEXBOX
-           ========================================================================== */
         .app-header {
             background-color: var(--primary-color);
             color: #ffffff;
@@ -147,9 +142,6 @@
             align-items: center;
         }
 
-        /* ==========================================================================
-           3. КНОПКИ И ЭЛЕМЕНТЫ УПРАВЛЕНИЯ
-           ========================================================================== */
         .btn {
             display: inline-flex;
             align-items: center;
@@ -212,9 +204,6 @@
             cursor: not-allowed;
         }
 
-        /* ==========================================================================
-           4. ОСНОВНОЙ КОНТЕЙНЕР И ВКЛАДКИ
-           ========================================================================== */
         .main-content {
             max-width: 1440px;
             width: 100%;
@@ -246,9 +235,6 @@
             margin-bottom: 20px;
         }
 
-        /* ==========================================================================
-           5. ПАНЕЛЬ ФИЛЬТРОВ И ИНДИКАТОРЫ САНПИН
-           ========================================================================== */
         .toolbar {
             display: flex;
             justify-content: space-between;
@@ -322,9 +308,6 @@
             border: 1px solid #fde68a;
         }
 
-        /* ==========================================================================
-           6. ТАБЛИЦА РАСПИСАНИЯ (МАТРИЦА) С ФИКСИРОВАННЫМ СТОЛБЦОМ
-           ========================================================================== */
         .table-wrapper {
             width: 100%;
             overflow-x: auto;
@@ -360,7 +343,6 @@
             z-index: 10;
         }
 
-        /* Фиксация первого столбца (Время и номер урока) для планшетов */
         .schedule-table th.sticky-col,
         .schedule-table td.sticky-col {
             position: sticky;
@@ -398,7 +380,6 @@
             white-space: nowrap;
         }
 
-        /* Карточка урока внутри ячейки */
         .lesson-cell {
             cursor: pointer;
             transition: background-color 0.15s ease;
@@ -425,7 +406,7 @@
         }
 
         .lesson-card.special-room {
-            border-left-color: #0d9488; /* Бирюзовый акцент для спортзала/актового зала */
+            border-left-color: #0d9488; 
         }
 
         .lesson-subject {
@@ -473,9 +454,6 @@
             border: 1px solid #e2e8f0;
         }
 
-        /* ==========================================================================
-           7. СПРАВОЧНИКИ И ФОРМА ВВОДА С ВАЛИДАЦИЕЙ (CSS GRID)
-           ========================================================================== */
         .directories-grid {
             display: grid;
             grid-template-columns: 380px 1fr;
@@ -526,7 +504,6 @@
             width: 100%;
         }
 
-        /* Стили ошибок валидации */
         .form-control.is-invalid {
             border-color: var(--error-color);
             background-color: #fff5f5;
@@ -581,9 +558,6 @@
             background: var(--error-bg);
         }
 
-        /* ==========================================================================
-           8. НАСТРОЙКИ САНПИН
-           ========================================================================== */
         .sanpin-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -608,9 +582,6 @@
             border-bottom: none;
         }
 
-        /* ==========================================================================
-           9. МОДАЛЬНОЕ ОКНО, ПРЕЛОАДЕР И TOAST-УВЕДОМЛЕНИЯ
-           ========================================================================== */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -666,7 +637,6 @@
             gap: 10px;
         }
 
-        /* Прелоадер при асинхронных запросах */
         .loader-overlay {
             position: fixed;
             inset: 0;
@@ -696,7 +666,6 @@
             to { transform: rotate(360deg); }
         }
 
-        /* Системные Toast-уведомления */
         .toast-container {
             position: fixed;
             bottom: 24px;
@@ -733,9 +702,6 @@
             display: none;
         }
 
-        /* ==========================================================================
-           10. АДАПТИВНЫЙ ДИЗАЙН (МЕДИА-ЗАПРОСЫ ДЛЯ ПЛАНШЕТОВ И МОБИЛЬНЫХ)
-           ========================================================================== */
         @media (max-width: 1024px) {
             .directories-grid {
                 grid-template-columns: 1fr;
@@ -781,9 +747,6 @@
             }
         }
 
-        /* ==========================================================================
-           11. СТИЛИ ДЛЯ ПЕЧАТИ (@MEDIA PRINT)
-           ========================================================================== */
         @media print {
             body {
                 background: #ffffff;
@@ -849,9 +812,7 @@
 </head>
 <body>
 
-    <!-- ======================================================================
-         ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ (HEADER)
-         ====================================================================== -->
+
     <header class="app-header">
         <div class="header-container">
             <div class="brand">
@@ -879,12 +840,8 @@
         </div>
     </header>
 
-    <!-- ======================================================================
-         ОСНОВНОЙ КОНТЕНТ ПРИЛОЖЕНИЯ
-         ====================================================================== -->
     <main class="main-content">
 
-        <!-- ВКЛАДКА 1: РАСПИСАНИЕ УРОКОВ -->
         <section id="tab-schedule" class="tab-panel active">
             <div class="print-only-header">
                 <h2>Утвержденное расписание уроков начальных классов (1–4)</h2>
@@ -910,7 +867,6 @@
                             <label for="filter-class">Класс:</label>
                             <select id="filter-class" class="form-control">
                                 <option value="all">Все классы</option>
-                                <!-- Опции заполняются динамически из JS -->
                             </select>
                         </div>
                     </div>
@@ -921,14 +877,11 @@
                     </div>
                 </div>
 
-                <!-- Контейнер таблицы расписания с адаптивной прокруткой -->
                 <div class="table-wrapper">
                     <table class="schedule-table" id="schedule-table">
                         <thead id="schedule-thead">
-                            <!-- Заголовки классов формируются динамически -->
                         </thead>
                         <tbody id="schedule-tbody">
-                            <!-- Строки расписания формируются динамически -->
                         </tbody>
                     </table>
                 </div>
@@ -938,7 +891,6 @@
             </div>
         </section>
 
-        <!-- ВКЛАДКА 2: СПРАВОЧНИКИ И ВВОД ДАННЫХ С ВАЛИДАЦИЕЙ -->
         <section id="tab-directories" class="tab-panel">
             <div class="card">
                 <div class="subtabs" id="dir-subtabs">
@@ -949,14 +901,12 @@
                 </div>
 
                 <div class="directories-grid">
-                    <!-- Левая колонка: Форма добавления с клиентской JS-валидацией -->
                     <div class="card" style="margin-bottom: 0; background: var(--bg-subtle);">
                         <h3 id="form-title" style="margin-bottom: 16px; font-size: 1.05rem; color: var(--primary-color);">
                             Добавить класс
                         </h3>
                         <form id="directory-form" novalidate>
                             <div id="dynamic-form-fields">
-                                <!-- Поля формы генерируются в зависимости от выбранного справочника -->
                             </div>
                             <button type="submit" id="btn-submit-dir" class="btn btn-primary" style="width: 100%; margin-top: 8px;">
                                 Сохранить запись
@@ -964,7 +914,6 @@
                         </form>
                     </div>
 
-                    <!-- Правая колонка: Таблица текущих записей -->
                     <div style="overflow-x: auto;">
                         <table class="data-table" id="directory-table">
                             <thead id="dir-thead"></thead>
@@ -975,7 +924,6 @@
             </div>
         </section>
 
-        <!-- ВКЛАДКА 3: НАСТРОЙКИ САНПИН -->
         <section id="tab-sanpin" class="tab-panel">
             <div class="sanpin-grid">
                 <div class="card">
@@ -1008,9 +956,6 @@
         </section>
     </main>
 
-    <!-- ======================================================================
-         МОДАЛЬНОЕ ОКНО РЕДАКТИРОВАНИЯ УРОКА
-         ====================================================================== -->
     <div class="modal-overlay" id="edit-modal">
         <div class="modal-box">
             <div class="modal-header">
@@ -1044,23 +989,16 @@
         </div>
     </div>
 
-    <!-- ПРЕЛОАДЕР И КОНТЕЙНЕР TOAST-УВЕДОМЛЕНИЙ -->
     <div class="loader-overlay" id="loader">
         <div class="spinner"></div>
         <span style="font-weight: 600; color: var(--primary-color);">Выполняется запрос к серверу...</span>
     </div>
     <div class="toast-container" id="toast-container"></div>
 
-    <!-- ======================================================================
-         JAVASCRIPT (ES6+): ДАННЫЕ, ВАЛИДАЦИЯ, FETCH API И РЕНДЕРИНГ
-         ====================================================================== -->
     <script>
         'use strict';
 
-        /* --------------------------------------------------------------------
-           1. КОНФИГУРАЦИЯ И НАЧАЛЬНЫЕ МОК-ДАННЫЕ (FALLBACK ДЛЯ АВТОНОМНОЙ РАБОТЫ)
-           -------------------------------------------------------------------- */
-        const API_BASE_URL = '/api'; // Базовый URL Python REST API
+        const API_BASE_URL = '/api'; 
 
         const DAYS = [
             { code: 'Пн', name: 'Понедельник' },
@@ -1078,7 +1016,6 @@
             { num: 5, time: '12:20 – 13:00' }
         ];
 
-        // Состояние приложения (справочники и расписание)
         const state = {
             currentDir: 'classes',
             classes: [
@@ -1119,17 +1056,9 @@
                 { id: 7, name: 'Спортзал', type: 'Спортивный' },
                 { id: 8, name: 'Актовый зал', type: 'Специализированный' }
             ],
-            // Структура расписания: schedule[dayCode][periodNum][className] = { subject, teacher, room }
             schedule: {}
         };
 
-        /* --------------------------------------------------------------------
-           2. ИНТЕГРАЦИЯ С БЭКЕНДОМ (FETCH API + ASYNC/AWAIT + FALLBACK)
-           -------------------------------------------------------------------- */
-
-        /**
-         * Получение текущего расписания с Python-сервера (GET /api/schedule)
-         */
         async function fetchScheduleFromAPI() {
             toggleLoader(true);
             try {
@@ -1142,7 +1071,6 @@
                 state.schedule = data.schedule;
                 showToast('Расписание успешно загружено с сервера', 'success');
             } catch (error) {
-                // Плавный переход на локальный генератор при отсутствии запущенного бэкенда
                 console.warn('Сервер недоступен, используется автономный режим:', error.message);
                 state.schedule = generateLocalSchedule();
             } finally {
@@ -1152,9 +1080,6 @@
             }
         }
 
-        /**
-         * Запрос на автоматическую генерацию расписания (POST /api/schedule/generate)
-         */
         async function generateScheduleAPI() {
             toggleLoader(true);
             try {
@@ -1174,7 +1099,6 @@
                 state.schedule = data.schedule;
                 showToast('Новое расписание сгенерировано сервером', 'success');
             } catch (error) {
-                // Имитация задержки расчета и запуск локального алгоритма с учетом СанПиН
                 await new Promise(resolve => setTimeout(resolve, 450));
                 state.schedule = generateLocalSchedule();
                 showToast('Расписание сформировано с учетом норм СанПиН (локальный режим)', 'success');
@@ -1184,9 +1108,6 @@
             }
         }
 
-        /**
-         * Сохранение новой записи справочника на сервер (POST /api/directories/:type)
-         */
         async function saveDirectoryItemAPI(dirType, itemData) {
             toggleLoader(true);
             try {
@@ -1215,9 +1136,6 @@
             }
         }
 
-        /* --------------------------------------------------------------------
-           3. ЛОКАЛЬНЫЙ АЛГОРИТМ ГЕНЕРАЦИИ РАСПИСАНИЯ (С УЧЕТОМ САНПИН)
-           -------------------------------------------------------------------- */
         function generateLocalSchedule() {
             const newSchedule = {};
             const coreSubjects = ['Русский язык', 'Математика', 'Литературное чтение', 'Окружающий мир'];
@@ -1230,18 +1148,15 @@
                     const usedSpecialRooms = new Set();
 
                     state.classes.forEach((cls, clsIdx) => {
-                        // Соблюдение ступенчатого режима: 1 классы не более 4 уроков
                         if (bell.num > cls.maxLessons) {
                             newSchedule[day.code][bell.num][cls.name] = null;
                             return;
                         }
 
                         let subjectName = '';
-                        // 2-й и 3-й уроки — пик работоспособности (ставим сложные предметы)
                         if (bell.num === 2 || bell.num === 3) {
                             subjectName = coreSubjects[(dayIdx + clsIdx + bell.num) % coreSubjects.length];
                         } else if (bell.num === 4 || bell.num === 5) {
-                            // Последние уроки — разгрузочные или иностранный язык для 2-4 кл.
                             const pool = cls.grade >= 2 ? [...lightSubjects, 'Английский язык'] : lightSubjects;
                             subjectName = pool[(dayIdx + clsIdx + bell.num) % pool.length];
                         } else {
@@ -1251,11 +1166,8 @@
                         const subjObj = state.subjects.find(s => s.name === subjectName) || state.subjects[0];
                         let room = subjObj.specialRoom || cls.mainRoom;
                         let teacher = cls.mainTeacher;
-
-                        // Проверка на конфликт спец. кабинетов (Спортзал, Актовый зал)
                         if (subjObj.specialRoom) {
                             if (usedSpecialRooms.has(subjObj.specialRoom)) {
-                                // Заменяем на ИЗО в основном кабинете, чтобы избежать накладки
                                 subjectName = 'ИЗО';
                                 room = cls.mainRoom;
                             } else {
@@ -1278,9 +1190,6 @@
             return newSchedule;
         }
 
-        /* --------------------------------------------------------------------
-           4. РЕНДЕРИНГ ТАБЛИЦЫ РАСПИСАНИЯ
-           -------------------------------------------------------------------- */
         function renderScheduleTable() {
             const selectedDay = document.getElementById('filter-day').value;
             const selectedClass = document.getElementById('filter-class').value;
@@ -1293,7 +1202,6 @@
                 ? DAYS
                 : DAYS.filter(d => d.code === selectedDay);
 
-            // Отрисовка шапки таблицы
             const thead = document.getElementById('schedule-thead');
             thead.innerHTML = `
                 <tr>
@@ -1309,7 +1217,6 @@
                 </tr>
             `;
 
-            // Отрисовка тела таблицы
             const tbody = document.getElementById('schedule-tbody');
             let html = '';
 
@@ -1367,9 +1274,6 @@
             tbody.innerHTML = html;
         }
 
-        /* --------------------------------------------------------------------
-           5. КЛИЕНТСКАЯ ВАЛИДАЦИЯ ФОРМ СПРАВОЧНИКОВ (С УЧЕТОМ САНПИН)
-           -------------------------------------------------------------------- */
         function renderDirectoryForm() {
             const container = document.getElementById('dynamic-form-fields');
             const title = document.getElementById('form-title');
@@ -1453,17 +1357,12 @@
                 `;
             }
 
-            // Подключаем живую валидацию при вводе
             container.querySelectorAll('input, select').forEach(el => {
                 el.addEventListener('input', validateDirectoryForm);
                 el.addEventListener('change', validateDirectoryForm);
             });
         }
 
-        /**
-         * Проверка всех полей текущей формы справочника
-         * Возвращает true, если ошибок нет; иначе подсвечивает поля и блокирует кнопку
-         */
         function validateDirectoryForm() {
             let isValid = true;
             const submitBtn = document.getElementById('btn-submit-dir');
@@ -1490,7 +1389,6 @@
                 const maxLessons = parseInt(document.getElementById('inp-class-max').value, 10);
                 const room = document.getElementById('inp-class-room').value.trim();
 
-                // 1. Проверка имени класса и дубликатов
                 if (!name) {
                     setError('inp-class-name', 'err-class-name', 'Обязательное поле: введите название класса');
                 } else if (state.classes.some(c => c.name.toLowerCase() === name.toLowerCase())) {
@@ -1499,7 +1397,6 @@
                     setError('inp-class-name', 'err-class-name', '');
                 }
 
-                // 2. Проверка лимитов СанПиН по дневной нагрузке
                 if (isNaN(maxLessons) || maxLessons <= 0) {
                     setError('inp-class-max', 'err-class-max', 'Количество уроков должно быть положительным числом');
                 } else if (grade === 1 && maxLessons > 4) {
@@ -1510,7 +1407,6 @@
                     setError('inp-class-max', 'err-class-max', '');
                 }
 
-                // 3. Проверка кабинета
                 if (!room) {
                     setError('inp-class-room', 'err-class-room', 'Укажите закрепленный учебный кабинет');
                 } else {
@@ -1557,7 +1453,6 @@
                 else setError('inp-room-type', 'err-room-type', '');
             }
 
-            // Блокируем кнопку отправки при наличии ошибок
             submitBtn.disabled = !isValid;
             return isValid;
         }
@@ -1619,9 +1514,6 @@
             showToast('Запись удалена из справочника', 'warning');
         }
 
-        /* --------------------------------------------------------------------
-           6. МОДАЛЬНОЕ ОКНО РУЧНОГО РЕДАКТИРОВАНИЯ УРОКА
-           -------------------------------------------------------------------- */
         function openEditModal(dayCode, periodNum, className) {
             const modal = document.getElementById('edit-modal');
             const dayName = DAYS.find(d => d.code === dayCode)?.name || dayCode;
@@ -1653,9 +1545,6 @@
             document.getElementById('edit-modal').classList.remove('open');
         }
 
-        /* --------------------------------------------------------------------
-           7. ВСПОМОГАТЕЛЬНЫЕ UI-ФУНКЦИИ (ФИЛЬТРЫ, ПРЕЛОАДЕР, TOAST)
-           -------------------------------------------------------------------- */
         function renderClassFilter() {
             const select = document.getElementById('filter-class');
             const currentVal = select.value;
@@ -1683,11 +1572,7 @@
             }, 3200);
         }
 
-        /* --------------------------------------------------------------------
-           8. ИНИЦИАЛИЗАЦИЯ ОБРАБОТЧИКОВ СОБЫТИЙ
-           -------------------------------------------------------------------- */
         document.addEventListener('DOMContentLoaded', () => {
-            // Переключение главных вкладок
             document.querySelectorAll('.nav-tab').forEach(tab => {
                 tab.addEventListener('click', () => {
                     document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
@@ -1697,7 +1582,6 @@
                 });
             });
 
-            // Переключение подвкладок справочников
             document.querySelectorAll('.subtab-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     document.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
@@ -1708,14 +1592,11 @@
                 });
             });
 
-            // Фильтры расписания
             document.getElementById('filter-day').addEventListener('change', renderScheduleTable);
             document.getElementById('filter-class').addEventListener('change', renderScheduleTable);
 
-            // Кнопка генерации расписания
             document.getElementById('btn-generate').addEventListener('click', generateScheduleAPI);
 
-            // Отправка формы справочника
             document.getElementById('directory-form').addEventListener('submit', (e) => {
                 e.preventDefault();
                 if (!validateDirectoryForm()) return;
@@ -1752,7 +1633,6 @@
                 e.target.reset();
             });
 
-            // Модальное окно редактирования
             document.getElementById('modal-close-btn').addEventListener('click', closeEditModal);
             document.getElementById('edit-modal').addEventListener('click', (e) => {
                 if (e.target.id === 'edit-modal') closeEditModal();
@@ -1789,7 +1669,6 @@
                 showToast('Ячейка расписания очищена', 'warning');
             });
 
-            // Первичная загрузка данных
             renderDirectoryForm();
             renderDirectoryTable();
             fetchScheduleFromAPI();
